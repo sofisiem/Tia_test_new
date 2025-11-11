@@ -1,0 +1,392 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <SW.Blocks.OB ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="Initial_Call" Datatype="Bool" Informative="true">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Initial call of this OB</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="Remanence" Datatype="Bool" Informative="true">
+      <Comment>
+        <MultiLanguageText Lang="en-US">=True, if remanent data are available</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+  <Section Name="Temp" />
+  <Section Name="Constant" />
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>Main</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SecondaryType>ProgramCycle</SecondaryType>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="GlobalVariable" UId="21">
+      <Symbol>
+        <Component Name="START_OB" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="22">
+      <Symbol>
+        <Component Name="DONE" />
+      </Symbol>
+    </Access>
+    <Call UId="23">
+      <CallInfo Name="Sina_Pos" BlockType="FB">
+        <Instance Scope="GlobalVariable" UId="24">
+          <Component Name="Sina_Pos_DB" />
+        </Instance>
+        <Parameter Name="Start" Section="Input" Type="Bool" />
+        <Parameter Name="DONE_SINA_POS" Section="Output" Type="Bool" />
+      </CallInfo>
+    </Call>
+  </Parts>
+  <Wires>
+    <Wire UId="25">
+      <Powerrail />
+      <NameCon UId="23" Name="en" />
+    </Wire>
+    <Wire UId="26">
+      <IdentCon UId="21" />
+      <NameCon UId="23" Name="Start" />
+    </Wire>
+    <Wire UId="27">
+      <NameCon UId="23" Name="DONE_SINA_POS" />
+      <IdentCon UId="22" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="8" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource><FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v5">
+  <Parts>
+    <Access Scope="LiteralConstant" UId="21">
+      <Constant>
+        <ConstantType>Bool</ConstantType>
+        <ConstantValue>false</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="22">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>2</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="GlobalVariable" UId="23">
+      <Symbol>
+        <Component Name="enable" />
+      </Symbol>
+    </Access>
+    <Access Scope="GlobalVariable" UId="24">
+      <Symbol>
+        <Component Name="execute" />
+      </Symbol>
+    </Access>
+    <Access Scope="LiteralConstant" UId="25">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>0</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="26">
+      <Constant>
+        <ConstantType>DInt</ConstantType>
+        <ConstantValue>500</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="27">
+      <Constant>
+        <ConstantType>Int</ConstantType>
+        <ConstantValue>100</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="28">
+      <Constant>
+        <ConstantType>HW_IO</ConstantType>
+        <ConstantValue>269</ConstantValue>
+      </Constant>
+    </Access>
+    <Access Scope="LiteralConstant" UId="29">
+      <Constant>
+        <ConstantType>HW_IO</ConstantType>
+        <ConstantValue>269</ConstantValue>
+      </Constant>
+    </Access>
+    <Part Name="Contact" UId="30" />
+    <Part Name="SinaPos" Version="2.1" UId="31">
+      <Instance Scope="GlobalVariable" UId="32">
+        <Component Name="SinaPos_DB" />
+      </Instance>
+    </Part>
+  </Parts>
+  <Wires>
+    <Wire UId="61">
+      <Powerrail />
+      <NameCon UId="30" Name="in" />
+    </Wire>
+    <Wire UId="62">
+      <IdentCon UId="21" />
+      <NameCon UId="30" Name="operand" />
+    </Wire>
+    <Wire UId="63">
+      <NameCon UId="30" Name="out" />
+      <NameCon UId="31" Name="en" />
+    </Wire>
+    <Wire UId="64">
+      <IdentCon UId="22" />
+      <NameCon UId="31" Name="ModePos" />
+    </Wire>
+    <Wire UId="65">
+      <IdentCon UId="23" />
+      <NameCon UId="31" Name="EnableAxis" />
+    </Wire>
+    <Wire UId="66">
+      <OpenCon UId="33" />
+      <NameCon UId="31" Name="CancelTraversing" />
+    </Wire>
+    <Wire UId="67">
+      <OpenCon UId="34" />
+      <NameCon UId="31" Name="IntermediateStop" />
+    </Wire>
+    <Wire UId="68">
+      <OpenCon UId="35" />
+      <NameCon UId="31" Name="Positive" />
+    </Wire>
+    <Wire UId="69">
+      <OpenCon UId="36" />
+      <NameCon UId="31" Name="Negative" />
+    </Wire>
+    <Wire UId="70">
+      <OpenCon UId="37" />
+      <NameCon UId="31" Name="Jog1" />
+    </Wire>
+    <Wire UId="71">
+      <OpenCon UId="38" />
+      <NameCon UId="31" Name="Jog2" />
+    </Wire>
+    <Wire UId="72">
+      <OpenCon UId="39" />
+      <NameCon UId="31" Name="FlyRef" />
+    </Wire>
+    <Wire UId="73">
+      <OpenCon UId="40" />
+      <NameCon UId="31" Name="AckError" />
+    </Wire>
+    <Wire UId="74">
+      <IdentCon UId="24" />
+      <NameCon UId="31" Name="ExecuteMode" />
+    </Wire>
+    <Wire UId="75">
+      <IdentCon UId="25" />
+      <NameCon UId="31" Name="Position" />
+    </Wire>
+    <Wire UId="76">
+      <IdentCon UId="26" />
+      <NameCon UId="31" Name="Velocity" />
+    </Wire>
+    <Wire UId="77">
+      <IdentCon UId="27" />
+      <NameCon UId="31" Name="OverV" />
+    </Wire>
+    <Wire UId="78">
+      <OpenCon UId="41" />
+      <NameCon UId="31" Name="OverAcc" />
+    </Wire>
+    <Wire UId="79">
+      <OpenCon UId="42" />
+      <NameCon UId="31" Name="OverDec" />
+    </Wire>
+    <Wire UId="80">
+      <OpenCon UId="43" />
+      <NameCon UId="31" Name="ConfigEPos" />
+    </Wire>
+    <Wire UId="81">
+      <IdentCon UId="28" />
+      <NameCon UId="31" Name="HWIDSTW" />
+    </Wire>
+    <Wire UId="82">
+      <IdentCon UId="29" />
+      <NameCon UId="31" Name="HWIDZSW" />
+    </Wire>
+    <Wire UId="83">
+      <NameCon UId="31" Name="AxisEnabled" />
+      <OpenCon UId="44" />
+    </Wire>
+    <Wire UId="84">
+      <NameCon UId="31" Name="AxisPosOk" />
+      <OpenCon UId="45" />
+    </Wire>
+    <Wire UId="85">
+      <NameCon UId="31" Name="AxisSpFixed" />
+      <OpenCon UId="46" />
+    </Wire>
+    <Wire UId="86">
+      <NameCon UId="31" Name="AxisRef" />
+      <OpenCon UId="47" />
+    </Wire>
+    <Wire UId="87">
+      <NameCon UId="31" Name="AxisWarn" />
+      <OpenCon UId="48" />
+    </Wire>
+    <Wire UId="88">
+      <NameCon UId="31" Name="AxisError" />
+      <OpenCon UId="49" />
+    </Wire>
+    <Wire UId="89">
+      <NameCon UId="31" Name="Lockout" />
+      <OpenCon UId="50" />
+    </Wire>
+    <Wire UId="90">
+      <NameCon UId="31" Name="ActVelocity" />
+      <OpenCon UId="51" />
+    </Wire>
+    <Wire UId="91">
+      <NameCon UId="31" Name="ActPosition" />
+      <OpenCon UId="52" />
+    </Wire>
+    <Wire UId="92">
+      <NameCon UId="31" Name="ActMode" />
+      <OpenCon UId="53" />
+    </Wire>
+    <Wire UId="93">
+      <NameCon UId="31" Name="EPosZSW1" />
+      <OpenCon UId="54" />
+    </Wire>
+    <Wire UId="94">
+      <NameCon UId="31" Name="EPosZSW2" />
+      <OpenCon UId="55" />
+    </Wire>
+    <Wire UId="95">
+      <NameCon UId="31" Name="ActWarn" />
+      <OpenCon UId="56" />
+    </Wire>
+    <Wire UId="96">
+      <NameCon UId="31" Name="ActFault" />
+      <OpenCon UId="57" />
+    </Wire>
+    <Wire UId="97">
+      <NameCon UId="31" Name="Error" />
+      <OpenCon UId="58" />
+    </Wire>
+    <Wire UId="98">
+      <NameCon UId="31" Name="Status" />
+      <OpenCon UId="59" />
+    </Wire>
+    <Wire UId="99">
+      <NameCon UId="31" Name="DiagId" />
+      <OpenCon UId="60" />
+    </Wire>
+  </Wires>
+</FlgNet></NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="9" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="A" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="B" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="C" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="D" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource />
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="E" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="F" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="10" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="11" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text />
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <MultilingualText ID="12" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="13" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text>"Main Program Sweep (Cycle)"</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.OB>
+</Document>

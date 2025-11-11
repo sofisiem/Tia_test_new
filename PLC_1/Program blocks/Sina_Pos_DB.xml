@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <SW.Blocks.InstanceDB ID="0">
+    <AttributeList>
+      <InstanceOfName>Sina_Pos</InstanceOfName>
+      <InstanceOfType>FB</InstanceOfType>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Input">
+    <Member Name="Start" Datatype="Bool" />
+  </Section>
+  <Section Name="Output">
+    <Member Name="DONE_SINA_POS" Datatype="Bool" />
+  </Section>
+  <Section Name="InOut" />
+  <Section Name="Static">
+    <Member Name="STEP_SINA_POS_MOVE_ABSOLUTE" Datatype="Int" />
+    <Member Name="CancelTraversing1" Datatype="Bool" />
+    <Member Name="IntermediateStop1" Datatype="Bool">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">false</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="OverV1" Datatype="Int" />
+    <Member Name="OverAcc1" Datatype="Int" />
+    <Member Name="OverDec1" Datatype="Int" />
+    <Member Name="ConfigEPos1" Datatype="DWord" />
+    <Member Name="HWIDSTW1" Datatype="HW_IO" />
+    <Member Name="HWIDZSW1" Datatype="HW_IO" />
+    <Member Name="SinaPos_DB" Datatype="SinaPos" Version="2.1">
+      <Sections>
+        <Section Name="Input">
+          <Member Name="ModePos" Datatype="Int">
+            <StartValue>0</StartValue>
+          </Member>
+        </Section>
+        <Section Name="Output" />
+        <Section Name="InOut" />
+        <Section Name="Static" />
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <Name>Sina_Pos_DB</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.InstanceDB>
+</Document>

@@ -1,0 +1,94 @@
+﻿FUNCTION_BLOCK "Sina_Pos"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Start : Bool;
+   END_VAR
+
+   VAR_OUTPUT 
+      DONE_SINA_POS : Bool;
+   END_VAR
+
+   VAR 
+      STEP_SINA_POS_MOVE_ABSOLUTE : Int;
+      CancelTraversing1 : Bool := true;
+      IntermediateStop1 { ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'} : Bool := true;
+      OverV1 : Int := 100;
+      OverAcc1 : Int := 100;
+      OverDec1 : Int := 100;
+      ConfigEPos1 : DWord :=  16#00000003;
+      HWIDSTW1 : HW_IO := 269;
+      HWIDZSW1 : HW_IO := 269;
+      SinaPos_DB {InstructionName := 'SinaPos'; LibVersion := '2.1'; S7_SetPoint := 'False'} : SinaPos;
+   END_VAR
+
+
+BEGIN
+	
+	"R_TRIG_DB1"(CLK:=#Start);
+	
+	IF NOT #Start THEN
+	    #DONE_SINA_POS := FALSE;
+	END_IF;
+	
+	// IF "R_TRIG_DB1".Q THEN
+	//     #EnableAxis1 := FALSE;
+	// END_IF;
+	
+	CASE #STEP_SINA_POS_MOVE_ABSOLUTE OF
+	        
+	    0:
+	        IF "R_TRIG_DB1".Q THEN
+	            #STEP_SINA_POS_MOVE_ABSOLUTE := #STEP_SINA_POS_MOVE_ABSOLUTE + 1;
+	        END_IF;
+	    1:
+	        IF NOT #SinaPos_DB.AxisRef THEN
+	            #SinaPos_DB.ModePos := 5; //reference
+	            #SinaPos_DB.Position := 100;
+	            #SinaPos_DB.EnableAxis := TRUE;
+	            #SinaPos_DB.ExecuteMode := TRUE;
+	            #STEP_SINA_POS_MOVE_ABSOLUTE := #STEP_SINA_POS_MOVE_ABSOLUTE + 1;
+	        ELSE
+	            #SinaPos_DB.ExecuteMode := TRUE;
+	            #SinaPos_DB.EnableAxis := TRUE;
+	            #STEP_SINA_POS_MOVE_ABSOLUTE := #STEP_SINA_POS_MOVE_ABSOLUTE + 1;
+	        END_IF;
+	        
+	    2:
+	        IF #SinaPos_DB.ExecuteMode = TRUE THEN
+	            #SinaPos_DB.ExecuteMode := FALSE;
+	            #STEP_SINA_POS_MOVE_ABSOLUTE := #STEP_SINA_POS_MOVE_ABSOLUTE + 1;
+	        END_IF;
+	    3:
+	        IF #SinaPos_DB.AxisRef THEN
+	            #SinaPos_DB.ModePos := 2;  // modalità assoluta
+	            #SinaPos_DB.Position := 3000;
+	            #SinaPos_DB.Velocity := 500;
+	            #SinaPos_DB.OverV := #OverV1;
+	            #SinaPos_DB.OverAcc := #OverAcc1;
+	            #SinaPos_DB.OverDec := #OverDec1;
+	            #SinaPos_DB.EnableAxis := TRUE;
+	            #SinaPos_DB.ExecuteMode := TRUE;
+	           #STEP_SINA_POS_MOVE_ABSOLUTE := #STEP_SINA_POS_MOVE_ABSOLUTE + 1;
+	            
+	        END_IF;
+	        
+	    4:
+	        IF #SinaPos_DB.AxisPosOk THEN
+	            #SinaPos_DB.ExecuteMode := FALSE;
+	            #SinaPos_DB.EnableAxis := FALSE;
+	            #DONE_SINA_POS := TRUE;
+	            #STEP_SINA_POS_MOVE_ABSOLUTE := 0;
+	        END_IF;
+	        
+	END_CASE;
+	
+	
+	#SinaPos_DB(CancelTraversing:= #CancelTraversing1,
+	             IntermediateStop:=#IntermediateStop1,
+	             HWIDSTW:= #HWIDSTW1,
+	             HWIDZSW :=#HWIDZSW1);
+	
+	
+END_FUNCTION_BLOCK
+
